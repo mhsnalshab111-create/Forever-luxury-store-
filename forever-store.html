@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فوريفر ليفينج | متجر المنتجات الطبيعية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #2E7D32;
+  --green-light: #43A047;
+  --green-bright: #66BB6A;
+  --gold: #F9A825;
+  --gold-light: #FFD54F;
+  --cream: #FFFDE7;
+  --dark: #0A1A0A;
+  --card: #111D11;
+  --card2: #162016;
+  --text: #E8F5E9;
+  --muted: #81A880;
+  --white: #ffffff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Cairo', sans-serif;
+  overflow-x: hidden;
+}
+
+/* SCROLL BAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--green); border-radius: 3px; }
+
+/* SCROLL PROGRESS */
+#progress {
+  position: fixed; top:0; left:0; height:3px;
+  background: linear-gradient(90deg, var(--green-bright), var(--gold));
+  z-index:999; width:0%; transition: width 0.1s;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 1rem 3rem;
+  background: rgba(10,26,10,0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(102,187,106,0.15);
+}
+
+.logo {
+  display:flex; align-items:center; gap:0.7rem;
+}
+.logo-icon {
+  width:42px; height:42px;
+  background: linear-gradient(135deg, var(--green), var(--green-bright));
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem; box-shadow: 0 4px 15px rgba(67,160,71,0.4);
+}
+.logo-text {
+  font-family:'Tajawal',sans-serif; font-weight:900; font-size:1.5rem;
+  background: linear-gradient(90deg, var(--green-bright), var(--gold-light));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.logo-sub { font-size:0.65rem; color:var(--muted); display:block; margin-top:-5px; }
+
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a {
+  color:var(--muted); text-decoration:none; font-size:0.9rem; font-weight:600;
+  transition:color 0.3s; position:relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-4px; left:0; right:0; height:2px;
+  background:var(--green-bright); border-radius:1px; transform:scaleX(0); transition:transform 0.3s;
+}
+.nav-links a:hover { color:var(--green-bright); }
+.nav-links a:hover::after { transform:scaleX(1); }
+
+.nav-right { display:flex; align-items:center; gap:1rem; }
+.search-box {
+  background: rgba(255,255,255,0.05); border:1px solid rgba(102,187,106,0.2);
+  border-radius:50px; padding:0.5rem 1.2rem; display:flex; align-items:center; gap:0.5rem;
+  transition:border-color 0.3s;
+}
+.search-box:focus-within { border-color:var(--green-bright); }
+.search-box input {
+  background:none; border:none; color:var(--text); font-family:'Cairo',sans-serif;
+  font-size:0.85rem; width:160px; outline:none;
+}
+.search-box input::placeholder { color:var(--muted); }
+
+.cart-btn {
+  background: linear-gradient(135deg, var(--green), var(--green-light));
+  border:none; color:white; padding:0.6rem 1.4rem; border-radius:50px;
+  font-family:'Cairo',sans-serif; font-weight:700; font-size:0.9rem; cursor:pointer;
+  display:flex; align-items:center; gap:0.5rem; transition:transform 0.2s, box-shadow 0.2s;
+}
+.cart-btn:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(67,160,71,0.4); }
+.cart-count {
+  background:var(--gold); color:#000; border-radius:50%;
+  width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center;
+  font-size:0.7rem; font-weight:900;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display:flex; align-items:center;
+  padding: 7rem 3rem 4rem;
+  position:relative; overflow:hidden;
+}
+
+.hero-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(46,125,50,0.2) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 10% 80%, rgba(102,187,106,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 0%, rgba(249,168,37,0.08) 0%, transparent 60%);
+}
+
+.hero-particles {
+  position:absolute; inset:0; overflow:hidden;
+}
+.particle {
+  position:absolute; border-radius:50%;
+  background: rgba(102,187,106,0.15);
+  animation: floatP linear infinite;
+}
+
+@keyframes floatP {
+  0% { transform:translateY(100vh) scale(0); opacity:0; }
+  10% { opacity:1; }
+  90% { opacity:1; }
+  100% { transform:translateY(-100px) scale(1); opacity:0; }
+}
+
+.hero-content {
+  position:relative; z-index:1; max-width:580px;
+  animation: fadeUp 1s ease forwards;
+}
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  background: linear-gradient(135deg,rgba(249,168,37,0.15),rgba(249,168,37,0.05));
+  border:1px solid rgba(249,168,37,0.3);
+  color:var(--gold-light); padding:0.5rem 1.2rem; border-radius:50px;
+  font-size:0.8rem; font-weight:700; margin-bottom:1.5rem; letter-spacing:1px;
+}
+
+.hero h1 {
+  font-family:'Tajawal',sans-serif;
+  font-size: clamp(2.2rem,5.5vw,4rem);
+  font-weight:900; line-height:1.15; margin-bottom:1.5rem;
+}
+.hero h1 .line1 { display:block; }
+.hero h1 .highlight {
+  background:linear-gradient(90deg,var(--green-bright),var(--gold-light));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+
+.hero p {
+  font-size:1rem; color:var(--muted); line-height:1.9;
+  margin-bottom:2.5rem; max-width:460px;
+}
+
+.hero-btns { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:3rem; }
+
+.btn-green {
+  background:linear-gradient(135deg,var(--green),var(--green-light));
+  border:none; color:white; padding:0.9rem 2.2rem; border-radius:50px;
+  font-family:'Cairo',sans-serif; font-weight:700; font-size:0.95rem; cursor:pointer;
+  transition:transform 0.2s,box-shadow 0.3s; text-decoration:none; display:inline-block;
+}
+.btn-green:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(46,125,50,0.45); }
+
+.btn-ghost {
+  background:transparent; border:2px solid rgba(255,255,255,0.15);
+  color:var(--text); padding:0.9rem 2.2rem; border-radius:50px;
+  font-family:'Cairo',sans-serif; font-weight:700; font-size:0.95rem; cursor:pointer;
+  transition:all 0.3s; text-decoration:none; display:inline-block;
+}
+.btn-ghost:hover { border-color:var(--green-bright); background:rgba(102,187,106,0.1); }
+
+.hero-trust {
+  display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap;
+}
+.trust-item { display:flex; align-items:center; gap:0.4rem; font-size:0.82rem; color:var(--muted); }
+.trust-item .icon { color:var(--green-bright); font-size:1rem; }
+
+.hero-visual {
+  position:absolute; left:5%; top:50%; transform:translateY(-50%);
+  z-index:1; display:flex; flex-direction:column; align-items:center; gap:1.5rem;
+}
+.aloe-circle {
+  width:320px; height:320px; border-radius:50%;
+  background:linear-gradient(135deg,rgba(46,125,50,0.3),rgba(102,187,106,0.1));
+  border:1px solid rgba(102,187,106,0.2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:8rem; animation:pulse 4s ease-in-out infinite;
+  box-shadow:0 0 80px rgba(46,125,50,0.2), inset 0 0 60px rgba(102,187,106,0.05);
+}
+@keyframes pulse {
+  0%,100%{transform:scale(1);box-shadow:0 0 80px rgba(46,125,50,0.2);}
+  50%{transform:scale(1.04);box-shadow:0 0 120px rgba(102,187,106,0.35);}
+}
+
+/* ===== STATS ===== */
+.stats-bar {
+  display:flex; gap:0; flex-wrap:wrap;
+  background:rgba(255,255,255,0.02);
+  border-top:1px solid rgba(102,187,106,0.1);
+  border-bottom:1px solid rgba(102,187,106,0.1);
+}
+.stat {
+  flex:1; min-width:150px; text-align:center;
+  padding:2rem 1rem;
+  border-left:1px solid rgba(102,187,106,0.1);
+}
+.stat:last-child { border-left:none; }
+.stat-num {
+  font-family:'Tajawal',sans-serif; font-size:2.2rem; font-weight:900;
+  background:linear-gradient(90deg,var(--green-bright),var(--gold-light));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.stat-lbl { color:var(--muted); font-size:0.82rem; font-weight:600; margin-top:0.2rem; }
+
+/* ===== SECTIONS ===== */
+.section { padding:5rem 3rem; position:relative; z-index:1; }
+
+.sec-header { text-align:center; margin-bottom:3rem; }
+.sec-tag {
+  display:inline-block; font-size:0.75rem; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; color:var(--green-bright); margin-bottom:0.8rem;
+}
+.sec-tag::before, .sec-tag::after { content:' ✦ '; }
+.sec-header h2 {
+  font-family:'Tajawal',sans-serif; font-size:clamp(1.8rem,4vw,2.6rem); font-weight:900;
+}
+.sec-header p { color:var(--muted); max-width:500px; margin:0.8rem auto 0; font-size:0.95rem; }
+
+/* ===== CATEGORY TABS ===== */
+.cat-tabs {
+  display:flex; gap:0.8rem; flex-wrap:wrap; justify-content:center; margin-bottom:3rem;
+}
+.cat-tab {
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+  color:var(--muted); padding:0.6rem 1.5rem; border-radius:50px;
+  font-family:'Cairo',sans-serif; font-weight:700; font-size:0.85rem;
+  cursor:pointer; transition:all 0.3s;
+}
+.cat-tab:hover, .cat-tab.active {
+  background:linear-gradient(135deg,var(--green),var(--green-light));
+  border-color:transparent; color:white;
+  box-shadow:0 6px 20px rgba(46,125,50,0.3);
+}
+
+/* ===== PRODUCTS GRID ===== */
+.products-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+  gap:1.5rem;
+}
+
+.prod-card {
+  background:var(--card); border:1px solid rgba(102,187,106,0.1);
+  border-radius:24px; overflow:hidden;
+  transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;
+  cursor:pointer; position:relative;
+  animation:fadeUp 0.5s ease forwards; opacity:0;
+}
+.prod-card:hover {
+  transform:translateY(-8px);
+  box-shadow:0 25px 60px rgba(0,0,0,0.5), 0 0 40px rgba(46,125,50,0.1);
+  border-color:rgba(102,187,106,0.3);
+}
+
+.prod-img {
+  width:100%; height:190px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:4.5rem; position:relative; overflow:hidden;
+}
+
+.prod-badge {
+  position:absolute; top:12px; right:12px;
+  padding:0.3rem 0.8rem; border-radius:50px;
+  font-size:0.7rem; font-weight:700; z-index:2;
+}
+.badge-new { background:var(--green); color:white; }
+.badge-best { background:var(--gold); color:#000; }
+.badge-sale { background:#E53935; color:white; }
+.badge-organic { background:#558B2F; color:white; }
+
+.fav-btn {
+  position:absolute; top:12px; left:12px;
+  background:rgba(0,0,0,0.3); border:none; color:var(--muted);
+  width:34px; height:34px; border-radius:50%; font-size:1rem;
+  cursor:pointer; backdrop-filter:blur(10px);
+  transition:all 0.2s; display:flex; align-items:center; justify-content:center;
+  z-index:2;
+}
+.fav-btn:hover { background:rgba(249,168,37,0.3); color:var(--gold-light); }
+.fav-btn.active { color:var(--gold); }
+
+.prod-info { padding:1.2rem 1.5rem 1.5rem; }
+.prod-cat { font-size:0.7rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--green-bright); margin-bottom:0.4rem; }
+.prod-name { font-family:'Tajawal',sans-serif; font-size:1.05rem; font-weight:700; margin-bottom:0.4rem; line-height:1.3; }
+.prod-desc { font-size:0.8rem; color:var(--muted); line-height:1.6; margin-bottom:0.8rem; }
+.prod-stars { font-size:0.8rem; color:var(--gold); margin-bottom:1rem; }
+.prod-stars span { color:var(--muted); font-size:0.75rem; margin-right:0.3rem; }
+
+.prod-footer { display:flex; align-items:center; justify-content:space-between; }
+.prod-price .old { font-size:0.8rem; color:var(--muted); text-decoration:line-through; display:block; }
+.prod-price .cur {
+  font-family:'Tajawal',sans-serif; font-size:1.25rem; font-weight:900;
+  background:linear-gradient(90deg,var(--green-bright),var(--gold-light));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+
+.add-cart {
+  background:linear-gradient(135deg,var(--green),var(--green-light));
+  border:none; color:white; width:40px; height:40px; border-radius:50%;
+  font-size:1.2rem; cursor:pointer; transition:transform 0.2s,box-shadow 0.2s;
+  display:flex; align-items:center; justify-content:center;
+}
+.add-cart:hover { transform:scale(1.15); box-shadow:0 8px 20px rgba(46,125,50,0.5); }
+
+/* delay animations */
+.prod-card:nth-child(1){animation-delay:0.05s}
+.prod-card:nth-child(2){animation-delay:0.1s}
+.prod-card:nth-child(3){animation-delay:0.15s}
+.prod-card:nth-child(4){animation-delay:0.2s}
+.prod-card:nth-child(5){animation-delay:0.25s}
+.prod-card:nth-child(6){animation-delay:0.3s}
+.prod-card:nth-child(7){animation-delay:0.35s}
+.prod-card:nth-child(8){animation-delay:0.4s}
+.prod-card:nth-child(9){animation-delay:0.45s}
+.prod-card:nth-child(10){animation-delay:0.5s}
+.prod-card:nth-child(11){animation-delay:0.55s}
+.prod-card:nth-child(12){animation-delay:0.6s}
+
+/* hidden class for filtering */
+.prod-card.hidden { display:none; }
+
+/* ===== PROMO BAND ===== */
+.promo-band {
+  margin:0 3rem 5rem;
+  background:linear-gradient(135deg,var(--green) 0%,#1B5E20 40%,#2E7D32 100%);
+  border-radius:28px; padding:3rem 4rem;
+  display:flex; align-items:center; justify-content:space-between;
+  position:relative; overflow:hidden;
+  border:1px solid rgba(102,187,106,0.2);
+}
+.promo-band::before {
+  content:'🌿'; position:absolute; right:-2rem; top:50%; transform:translateY(-50%);
+  font-size:12rem; opacity:0.08;
+}
+.promo-text h3 { font-family:'Tajawal',sans-serif; font-size:1.8rem; font-weight:900; margin-bottom:0.4rem; }
+.promo-text p { opacity:0.8; font-size:0.95rem; }
+.promo-code-box {
+  background:rgba(255,255,255,0.15); border:2px dashed rgba(255,255,255,0.4);
+  border-radius:16px; padding:1rem 2rem; text-align:center; z-index:1;
+}
+.promo-code-box .code { font-family:'Tajawal',sans-serif; font-size:1.6rem; font-weight:900; letter-spacing:3px; }
+.promo-code-box small { font-size:0.75rem; opacity:0.75; display:block; }
+
+/* ===== WHY US ===== */
+.why-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem;
+}
+.why-card {
+  background:var(--card); border:1px solid rgba(102,187,106,0.1);
+  border-radius:20px; padding:2rem 1.5rem; text-align:center;
+  transition:transform 0.3s,border-color 0.3s;
+}
+.why-card:hover { transform:translateY(-5px); border-color:rgba(102,187,106,0.3); }
+.why-icon { font-size:2.8rem; margin-bottom:1rem; display:block; }
+.why-title { font-family:'Tajawal',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:0.5rem; }
+.why-desc { font-size:0.83rem; color:var(--muted); line-height:1.7; }
+
+/* ===== TESTIMONIALS ===== */
+.test-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+.test-card {
+  background:var(--card2); border:1px solid rgba(102,187,106,0.08);
+  border-radius:20px; padding:1.8rem; position:relative;
+}
+.test-card::before { content:'"'; position:absolute; top:1rem; right:1.5rem; font-size:4rem; color:var(--green); opacity:0.3; font-family:serif; line-height:1; }
+.test-text { font-size:0.9rem; color:var(--muted); line-height:1.8; margin-bottom:1.2rem; }
+.test-user { display:flex; align-items:center; gap:0.8rem; }
+.test-avatar { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,var(--green),var(--green-bright)); display:flex; align-items:center; justify-content:center; font-size:1.2rem; }
+.test-name { font-weight:700; font-size:0.9rem; }
+.test-loc { font-size:0.75rem; color:var(--muted); }
+
+/* ===== FOOTER ===== */
+footer {
+  background:rgba(0,0,0,0.4); border-top:1px solid rgba(102,187,106,0.1);
+  padding:3rem; position:relative; z-index:1;
+}
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:2rem; }
+.footer-brand .logo-text { font-size:1.3rem; }
+.footer-desc { color:var(--muted); font-size:0.85rem; line-height:1.7; margin-top:0.8rem; max-width:220px; }
+.footer-col h4 { font-weight:700; font-size:0.9rem; margin-bottom:1rem; color:var(--green-bright); }
+.footer-col ul { list-style:none; }
+.footer-col ul li { margin-bottom:0.6rem; }
+.footer-col ul li a { color:var(--muted); text-decoration:none; font-size:0.85rem; transition:color 0.3s; }
+.footer-col ul li a:hover { color:var(--text); }
+.footer-bottom { border-top:1px solid rgba(255,255,255,0.05); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+.footer-bottom p { color:var(--muted); font-size:0.8rem; }
+.social-row { display:flex; gap:0.8rem; }
+.soc-btn {
+  width:38px; height:38px; border-radius:50%;
+  border:1px solid rgba(102,187,106,0.2); background:transparent; color:var(--muted);
+  cursor:pointer; font-size:0.9rem; transition:all 0.3s;
+  display:flex; align-items:center; justify-content:center;
+}
+.soc-btn:hover { border-color:var(--green-bright); color:var(--green-bright); background:rgba(102,187,106,0.1); }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(25px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* TOAST */
+#toast {
+  position:fixed; bottom:2rem; left:50%; transform:translateX(-50%) translateY(100px);
+  background:linear-gradient(135deg,var(--green),var(--green-light));
+  color:white; padding:0.8rem 2rem; border-radius:50px; font-weight:700; font-size:0.9rem;
+  z-index:9999; transition:transform 0.4s ease; box-shadow:0 8px 30px rgba(46,125,50,0.5);
+}
+#toast.show { transform:translateX(-50%) translateY(0); }
+
+/* responsive */
+@media(max-width:768px){
+  nav { padding:1rem 1.5rem; }
+  .nav-links,.search-box { display:none; }
+  .hero { padding:7rem 1.5rem 4rem; }
+  .hero-visual { display:none; }
+  .section { padding:4rem 1.5rem; }
+  .promo-band { flex-direction:column; gap:2rem; margin:0 1.5rem 4rem; padding:2rem; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🌿</div>
+    <div>
+      <span class="logo-text">Forever Living</span>
+      <span class="logo-sub">منتجات طبيعية أصيلة</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#products">المنتجات</a></li>
+    <li><a href="#why">لماذا فوريفر</a></li>
+    <li><a href="#reviews">آراء العملاء</a></li>
+    <li><a href="#footer">تواصل معنا</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" placeholder="ابحث عن منتج..." id="searchInput" oninput="filterProducts()">
+    </div>
+    <button class="cart-btn" onclick="showToast('🛒 تم فتح السلة')">
+      🛒 السلة <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 منذ 1978 · الأصل والجودة</div>
+    <h1>
+      <span class="line1">صحتك تستحق</span>
+      <span class="highlight">الأفضل فقط</span>
+    </h1>
+    <p>اكتشف عالم منتجات فوريفر ليفينج الطبيعية المصنوعة من أجود أصناف الألوي فيرا. أكثر من 100 منتج لصحتك وجمالك ورفاهيتك.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-green">تسوق الآن 🛍️</a>
+      <a href="#why" class="btn-ghost">تعرف علينا</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><span class="icon">✅</span> منتجات معتمدة IASC</div>
+      <div class="trust-item"><span class="icon">🚚</span> توصيل سريع</div>
+      <div class="trust-item"><span class="icon">🔄</span> ضمان الاسترجاع</div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="aloe-circle">🌿</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">+100</div><div class="stat-lbl">منتج طبيعي</div></div>
+  <div class="stat"><div class="stat-num">9.3M</div><div class="stat-lbl">موزع حول العالم</div></div>
+  <div class="stat"><div class="stat-num">160+</div><div class="stat-lbl">دولة نوصل إليها</div></div>
+  <div class="stat"><div class="stat-num">46+</div><div class="stat-lbl">سنة من الخبرة</div></div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="sec-header">
+    <div class="sec-tag">كتالوج المنتجات</div>
+    <h2>جميع منتجات فوريفر</h2>
+    <p>منتجات طبيعية 100% مصنوعة من أجود أنواع الألوي فيرا</p>
+  </div>
+
+  <div class="cat-tabs">
+    <button class="cat-tab active" onclick="filterCat('all',this)">🌿 الكل</button>
+    <button class="cat-tab" onclick="filterCat('drinks',this)">🥤 المشروبات</button>
+    <button class="cat-tab" onclick="filterCat('skin',this)">💆 العناية بالبشرة</button>
+    <button class="cat-tab" onclick="filterCat('personal',this)">🧴 العناية الشخصية</button>
+    <button class="cat-tab" onclick="filterCat('nutrition',this)">💊 التغذية</button>
+    <button class="cat-tab" onclick="filterCat('weight',this)">⚖️ الوزن واللياقة</button>
+    <button class="cat-tab" onclick="filterCat('bee',this)">🍯 منتجات النحل</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+
+    <!-- DRINKS -->
+    <div class="prod-card" data-cat="drinks">
+      <div class="prod-img" style="background:linear-gradient(135deg,#1B5E2022,#2E7D3244)">🥤<span class="prod-badge badge-best">الأكثر مبيعاً</span><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">مشروبات الألوي</div>
+        <div class="prod-name">Forever Aloe Vera Gel</div>
+        <div class="prod-desc">جل الألوي فيرا النقي 99.7% — الشراب الأصلي لدعم الجهاز الهضمي والمناعة</div>
+        <div class="prod-stars">★★★★★ <span>(2,841)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">299 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="drinks">
+      <div class="prod-img" style="background:linear-gradient(135deg,#88000022,#D32F2F33)">🍎<span class="prod-badge badge-best">الأكثر مبيعاً</span><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">مشروبات الألوي</div>
+        <div class="prod-name">Forever Aloe Berry Nectar</div>
+        <div class="prod-desc">مزيج الألوي مع التوت البري والتفاح — غني بمضادات الأكسدة وفيتامين C</div>
+        <div class="prod-stars">★★★★★ <span>(1,654)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">315 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="drinks">
+      <div class="prod-img" style="background:linear-gradient(135deg,#E65100 22,#FF9800 33)">🍊<span class="prod-badge badge-new">جديد</span><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">مشروبات الألوي</div>
+        <div class="prod-name">Forever Freedom Gel</div>
+        <div class="prod-desc">جل الألوي بنكهة البرتقال مع الجلوكوزامين والكوندروتين لصحة المفاصل</div>
+        <div class="prod-stars">★★★★☆ <span>(987)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">329 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="drinks">
+      <div class="prod-img" style="background:linear-gradient(135deg,#F9A82522,#FFD54F33)">🥭<span class="prod-badge badge-new">جديد</span><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">مشروبات الألوي</div>
+        <div class="prod-name">Forever Aloe Mango</div>
+        <div class="prod-desc">مشروب الألوي بنكهة المانغو الاستوائي الشهي مع فيتامين C</div>
+        <div class="prod-stars">★★★★★ <span>(742)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">315 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="drinks">
+      <div class="prod-img" style="background:linear-gradient(135deg,#1A237E22,#3F51B533)">🌸<button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">مشروبات الألوي</div>
+        <div class="prod-name">Forever Aloe Blossom Herbal Tea</div>
+        <div class="prod-desc">شاي أعشاب من أزهار الألوي — خالٍ من الكافيين، يريح ويجدد النشاط</div>
+        <div class="prod-stars">★★★★☆ <span>(543)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">189 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKINCARE -->
+    <div class="prod-card" data-cat="skin">
+      <div class="prod-img" style="background:linear-gradient(135deg,#88000022,#F4811F33)">💆<span class="prod-badge badge-best">الأكثر مبيعاً</span><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">العناية بالبشرة</div>
+        <div class="prod-name">Aloe Propolis Creme</div>
+        <div class="prod-desc">كريم مرطب فاخر بالألوي والبروبوليس والبابونج — لبشرة ناعمة ومشرقة</div>
+        <div class="prod-stars">★★★★★ <span>(1,234)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="old">259 درهم</span><span class="cur">199 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="skin">
+      <div class="prod-img" style="background:linear-gradient(135deg,#006064 22,#00BCD433)">🧴<span class="prod-badge badge-organic">عضوي</span><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">العناية بالبشرة</div>
+        <div class="prod-name">Aloe Vera Gelly</div>
+        <div class="prod-desc">جل الألوي النقي للبشرة — مهدئ للحروق وعضات الحشرات وجفاف الجلد</div>
+        <div class="prod-stars">★★★★★ <span>(2,108)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">149 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="skin">
+      <div class="prod-img" style="background:linear-gradient(135deg,#4A148C22,#9C27B033)">✨<button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">العناية بالبشرة</div>
+        <div class="prod-name">Forever Aloe Scrub</div>
+        <div class="prod-desc">مقشر لطيف بخرز الجوجوبا الطبيعي لإزالة الخلايا الميتة وتجديد البشرة</div>
+        <div class="prod-stars">★★★★☆ <span>(678)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">179 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="skin">
+      <div class="prod-img" style="background:linear-gradient(135deg,#B71C1C22,#FF525233)">💋<span class="prod-badge badge-new">جديد</span><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">العناية بالبشرة</div>
+        <div class="prod-name">Forever Aloe Lips</div>
+        <div class="prod-desc">بلسم الشفاه بالألوي والجوجوبا وثلاثة أنواع من الشمع لشفاه ناعمة</div>
+        <div class="prod-stars">★★★★★ <span>(932)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">89 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="skin">
+      <div class="prod-img" style="background:linear-gradient(135deg,#1A237E22,#5C6BC033)">🌙<button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">العناية بالبشرة</div>
+        <div class="prod-name">Sonya Deep Moisturising Cream</div>
+        <div class="prod-desc">كريم ليلي مكثف بمستخلص لحاء الصنوبر ومكافحة الشيخوخة لبشرة شبابية</div>
+        <div class="prod-stars">★★★★★ <span>(1,087)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="old">429 درهم</span><span class="cur">349 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERSONAL CARE -->
+    <div class="prod-card" data-cat="personal">
+      <div class="prod-img" style="background:linear-gradient(135deg,#004D4022,#00897B33)">🪥<span class="prod-badge badge-organic">خالي من الفلور</span><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">العناية الشخصية</div>
+        <div class="prod-name">Forever Bright Toothgel</div>
+        <div class="prod-desc">معجون أسنان بالألوي والبروبوليس خالٍ من الفلور — نعناع ونعناع جبلي</div>
+        <div class="prod-stars">★★★★★ <span>(1,543)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">99 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="personal">
+      <div class="prod-img" style="background:linear-gradient(135deg,#FF6F0022,#FF983333)">🚿<button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">العناية الشخصية</div>
+        <div class="prod-name">Aloe Body Wash</div>
+        <div class="prod-desc">غسول الجسم الحائز على جوائز — يرطب بدل أن يجفف، رائحة منعشة</div>
+        <div class="prod-stars">★★★★★ <span>(876)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">139 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="personal">
+      <div class="prod-img" style="background:linear-gradient(135deg,#1B5E2022,#43A04733)">💆‍♀️<button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">العناية الشخصية</div>
+        <div class="prod-name">Aloe-Jojoba Shampoo</div>
+        <div class="prod-desc">شامبو بالألوي وزيت الجوجوبا — يغذي ويقوي الشعر دون قسوة</div>
+        <div class="prod-stars">★★★★☆ <span>(654)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">159 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="personal">
+      <div class="prod-img" style="background:linear-gradient(135deg,#37474F22,#78909C33)">🌸<button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">العناية الشخصية</div>
+        <div class="prod-name">Aloe Ever-Shield Deodorant</div>
+        <div class="prod-desc">مزيل عرق خالٍ من الألمنيوم — حماية طوال اليوم دون تهيج الجلد</div>
+        <div class="prod-stars">★★★★★ <span>(1,109)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">119 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="personal">
+      <div class="prod-img" style="background:linear-gradient(135deg,#E91E6322,#F4811F33)">💪<button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">العناية الشخصية</div>
+        <div class="prod-name">Aloe Heat Lotion</div>
+        <div class="prod-desc">لوشن التدليك المسخن بالألوي — يخفف آلام العضلات والمفاصل</div>
+        <div class="prod-stars">★★★★★ <span>(789)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">169 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NUTRITION -->
+    <div class="prod-card" data-cat="nutrition">
+      <div class="prod-img" style="background:linear-gradient(135deg,#0D47A122,#1565C033)">🐟<span class="prod-badge badge-best">الأكثر مبيعاً</span><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">المكملات الغذائية</div>
+        <div class="prod-name">Forever Arctic Sea</div>
+        <div class="prod-desc">أوميغا 3 & 9 من زيت السمك وزيت الزيتون — لصحة القلب والدماغ والمناعة</div>
+        <div class="prod-stars">★★★★★ <span>(2,341)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">289 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="nutrition">
+      <div class="prod-img" style="background:linear-gradient(135deg,#1A237E22,#42A5F533)">🧠<button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">المكملات الغذائية</div>
+        <div class="prod-name">Forever Ginkgo Plus</div>
+        <div class="prod-desc">مزيج فريد من الجنكو بيلوبا والريشي والشيزاندرا — لصحة الدماغ والتركيز</div>
+        <div class="prod-stars">★★★★☆ <span>(678)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">249 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="nutrition">
+      <div class="prod-img" style="background:linear-gradient(135deg,#E65100 22,#EF6C0033)">🦴<button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">المكملات الغذائية</div>
+        <div class="prod-name">Forever Calcium</div>
+        <div class="prod-desc">كالسيوم + فيتامين D3 + المغنيسيوم للعظام القوية والأسنان الصحية</div>
+        <div class="prod-stars">★★★★★ <span>(543)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">219 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="nutrition">
+      <div class="prod-img" style="background:linear-gradient(135deg,#1B5E2022,#2E7D3233)">💊<span class="prod-badge badge-new">جديد</span><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">المكملات الغذائية</div>
+        <div class="prod-name">Forever Active HA</div>
+        <div class="prod-desc">حمض الهيالورونيك + زيت الزنجبيل والكركم — لمرونة المفاصل وصحة الغضاريف</div>
+        <div class="prod-stars">★★★★☆ <span>(432)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">269 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="nutrition">
+      <div class="prod-img" style="background:linear-gradient(135deg,#880E4F22,#E91E6333)">⚡<button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">المكملات الغذائية</div>
+        <div class="prod-name">Forever ARGI+</div>
+        <div class="prod-desc">L-Arginine مع فيتامينات لدعم القلب والأوعية الدموية وتعزيز الطاقة</div>
+        <div class="prod-stars">★★★★★ <span>(876)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">349 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEIGHT & FITNESS -->
+    <div class="prod-card" data-cat="weight">
+      <div class="prod-img" style="background:linear-gradient(135deg,#F57F1722,#FF9800 33)">🥤<span class="prod-badge badge-best">الأكثر مبيعاً</span><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">الوزن واللياقة</div>
+        <div class="prod-name">Forever Lite Ultra Shake</div>
+        <div class="prod-desc">بروتين نباتي 17g للحصة — بديل الوجبات بنكهتي الشوكولاتة والفانيليا</div>
+        <div class="prod-stars">★★★★★ <span>(1,456)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">379 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="weight">
+      <div class="prod-img" style="background:linear-gradient(135deg,#B71C1C22,#F4433633)">🔥<button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">الوزن واللياقة</div>
+        <div class="prod-name">Forever Therm</div>
+        <div class="prod-desc">محفز الحرق الطبيعي بالكافيين الطبيعي لتسريع الأيض وزيادة الطاقة</div>
+        <div class="prod-stars">★★★★☆ <span>(765)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">259 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="weight">
+      <div class="prod-img" style="background:linear-gradient(135deg,#1B5E2022,#43A04733)">🌾<button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">الوزن واللياقة</div>
+        <div class="prod-name">Forever Fiber</div>
+        <div class="prod-desc">ألياف غذائية طبيعية تدعم الهضم وتمنح شعوراً أطول بالشبع</div>
+        <div class="prod-stars">★★★★★ <span>(543)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">199 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="weight">
+      <div class="prod-img" style="background:linear-gradient(135deg,#004D4022,#00897B33)">📦<span class="prod-badge badge-best">باقة</span><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">الوزن واللياقة</div>
+        <div class="prod-name">Forever C9 Program</div>
+        <div class="prod-desc">برنامج 9 أيام الشهير للتخلص من السموم وبدء رحلة الوزن المثالي</div>
+        <div class="prod-stars">★★★★★ <span>(3,210)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="old">1,299 درهم</span><span class="cur">999 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEE PRODUCTS -->
+    <div class="prod-card" data-cat="bee">
+      <div class="prod-img" style="background:linear-gradient(135deg,#F9A82522,#FFD54F33)">🍯<span class="prod-badge badge-best">الأكثر مبيعاً</span><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">منتجات النحل</div>
+        <div class="prod-name">Forever Bee Honey</div>
+        <div class="prod-desc">عسل طبيعي صافٍ مباشر من خلايا النحل — غذاء طبيعي استثنائي</div>
+        <div class="prod-stars">★★★★★ <span>(1,876)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">229 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="bee">
+      <div class="prod-img" style="background:linear-gradient(135deg,#E65100 22,#FF9800 33)">🐝<button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">منتجات النحل</div>
+        <div class="prod-name">Forever Bee Propolis</div>
+        <div class="prod-desc">مكمل البروبوليس الطبيعي — درع طبيعي لتقوية الجهاز المناعي</div>
+        <div class="prod-stars">★★★★★ <span>(1,234)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">269 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="bee">
+      <div class="prod-img" style="background:linear-gradient(135deg,#F9A82522,#FFE08233)">👑<span class="prod-badge badge-new">نادر</span><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">منتجات النحل</div>
+        <div class="prod-name">Forever Royal Jelly</div>
+        <div class="prod-desc">غذاء ملكات النحل — مليء بالبروتينات والفيتامينات لتجديد الحيوية</div>
+        <div class="prod-stars">★★★★★ <span>(987)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">349 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card" data-cat="bee">
+      <div class="prod-img" style="background:linear-gradient(135deg,#558B2F22,#7CB34233)">🌻<button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="prod-info">
+        <div class="prod-cat">منتجات النحل</div>
+        <div class="prod-name">Forever Bee Pollen</div>
+        <div class="prod-desc">حبوب لقاح النحل — مصدر طبيعي للأحماض الأمينية والفيتامينات والمعادن</div>
+        <div class="prod-stars">★★★★☆ <span>(765)</span></div>
+        <div class="prod-footer">
+          <div class="prod-price"><span class="cur">239 درهم</span></div>
+          <button class="add-cart" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<div class="promo-band">
+  <div class="promo-text">
+    <h3>🎉 عرض خاص للمشتركين الجدد!</h3>
+    <p>اطلب لأول مرة واحصل على خصم 15% على طلبك + توصيل مجاني</p>
+  </div>
+  <div class="promo-code-box">
+    <small>كود الخصم</small>
+    <div class="code">FOREVER15</div>
+    <small>صالح لمدة 72 ساعة فقط ⏰</small>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="section" id="why">
+  <div class="sec-header">
+    <div class="sec-tag">مميزاتنا</div>
+    <h2>لماذا تختار فوريفر؟</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">🌿</span>
+      <div class="why-title">طبيعي 100%</div>
+      <div class="why-desc">جميع منتجاتنا مصنوعة من الألوي فيرا الطبيعية الخالصة بدون مواد حافظة ضارة</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🏅</span>
+      <div class="why-title">معتمد دولياً</div>
+      <div class="why-desc">حاصلون على اعتماد IASC الدولي لضمان جودة ونقاء الألوي فيرا</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🚚</span>
+      <div class="why-title">توصيل سريع</div>
+      <div class="why-desc">نوصل إلى جميع مناطق المغرب خلال 24-48 ساعة من تأكيد الطلب</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🔄</span>
+      <div class="why-title">ضمان الاسترجاع</div>
+      <div class="why-desc">غير راضٍ؟ نسترجع منتجك خلال 30 يوماً بدون أسئلة</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🎯</span>
+      <div class="why-title">46 سنة خبرة</div>
+      <div class="why-desc">منذ 1978 ونحن الرواد في صناعة منتجات الألوي فيرا على مستوى العالم</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">💬</span>
+      <div class="why-title">دعم متخصص</div>
+      <div class="why-desc">فريق متخصص يرشدك لاختيار المنتجات المناسبة لاحتياجاتك</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="reviews" style="background:rgba(255,255,255,0.01);">
+  <div class="sec-header">
+    <div class="sec-tag">آراء العملاء</div>
+    <h2>ماذا يقول عملاؤنا</h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <p class="test-text">استعملت جل الألوي فيرا لمدة شهر وتحسن هضمي بشكل ملحوظ. ما توقعتش النتيجة تكون هكذا سريعة!</p>
+      <div class="test-user"><div class="test-avatar">🧕</div><div><div class="test-name">فاطمة الزهراء</div><div class="test-loc">⭐⭐⭐⭐⭐ · الدار البيضاء</div></div></div>
+    </div>
+    <div class="test-card">
+      <p class="test-text">برنامج C9 غير حياتي. خسرت 5 كيلوغرام في 9 أيام فقط وحسيت بطاقة ما حسيتها من زمان!</p>
+      <div class="test-user"><div class="test-avatar">🧔</div><div><div class="test-name">يوسف البكالي</div><div class="test-loc">⭐⭐⭐⭐⭐ · الرباط</div></div></div>
+    </div>
+    <div class="test-card">
+      <p class="test-text">كريم الألوي والبروبوليس حل مشكلة جفاف بشرتي اللي كانت تعذبني. الآن بشرتي ناعمة ومرطبة دايما.</p>
+      <div class="test-user"><div class="test-avatar">👩</div><div><div class="test-name">خديجة أمين</div><div class="test-loc">⭐⭐⭐⭐⭐ · مراكش</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">🌿</div>
+        <div><span class="logo-text">Forever Living</span><span class="logo-sub">منتجات طبيعية أصيلة</span></div>
+      </div>
+      <p class="footer-desc">نؤمن بقوة الطبيعة. منتجاتنا مصنوعة من أجود الألوي فيرا لصحة أفضل ورفاهية حقيقية.</p>
+    </div>
+    <div class="footer-col">
+      <h4>المنتجات</h4>
+      <ul>
+        <li><a href="#">مشروبات الألوي</a></li>
+        <li><a href="#">العناية بالبشرة</a></li>
+        <li><a href="#">المكملات الغذائية</a></li>
+        <li><a href="#">منتجات النحل</a></li>
+        <li><a href="#">اللياقة والوزن</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>خدمة العملاء</h4>
+      <ul>
+        <li><a href="#">تتبع طلبك</a></li>
+        <li><a href="#">سياسة الاسترجاع</a></li>
+        <li><a href="#">الشحن والتوصيل</a></li>
+        <li><a href="#">الأسئلة الشائعة</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <ul>
+        <li><a href="#">📞 0522-123456</a></li>
+        <li><a href="#">📧 info@forever.ma</a></li>
+        <li><a href="#">📍 الدار البيضاء، المغرب</a></li>
+        <li><a href="#">⏰ 9ص - 9م كل يوم</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Forever Living Morocco. جميع الحقوق محفوظة.</p>
+    <div class="social-row">
+      <button class="soc-btn">📘</button>
+      <button class="soc-btn">📸</button>
+      <button class="soc-btn">🐦</button>
+      <button class="soc-btn">▶️</button>
+      <button class="soc-btn">💬</button>
+    </div>
+  </div>
+</footer>
+
+<div id="toast">✅ تمت الإضافة إلى السلة!</div>
+
+<script>
+// Scroll progress
+window.addEventListener('scroll',()=>{
+  const p=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  document.getElementById('progress').style.width=p+'%';
+});
+
+// Cart
+let cartCount=0;
+function addToCart(btn){
+  cartCount++;
+  document.getElementById('cartCount').textContent=cartCount;
+  const orig=btn.innerHTML;
+  btn.innerHTML='✓';
+  btn.style.background='linear-gradient(135deg,#43A047,#66BB6A)';
+  setTimeout(()=>{btn.innerHTML=orig;btn.style.background='';},1200);
+  showToast('✅ تمت الإضافة إلى السلة!');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// Wishlist
+function toggleFav(btn){
+  btn.classList.toggle('active');
+  btn.textContent=btn.classList.contains('active')?'♥':'♡';
+}
+
+// Category filter
+function filterCat(cat,el){
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.prod-card').forEach(c=>{
+    c.classList.toggle('hidden',cat!=='all'&&c.dataset.cat!==cat);
+  });
+  // reset search
+  document.getElementById('searchInput').value='';
+}
+
+// Search filter
+function filterProducts(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.prod-card').forEach(c=>{
+    const name=c.querySelector('.prod-name').textContent.toLowerCase();
+    const desc=c.querySelector('.prod-desc').textContent.toLowerCase();
+    c.classList.toggle('hidden',q&&!name.includes(q)&&!desc.includes(q));
+  });
+  // reset category tabs
+  if(q){
+    document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  }
+}
+
+// Floating particles
+(function(){
+  const container=document.getElementById('particles');
+  for(let i=0;i<15;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const size=Math.random()*40+10;
+    p.style.cssText=`
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*15+10}s;
+      animation-delay:${Math.random()*10}s;
+    `;
+    container.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>
